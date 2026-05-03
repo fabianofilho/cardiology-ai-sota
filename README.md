@@ -24,6 +24,7 @@
 - [Analise Comparativa](#-analise-comparativa)
 - [Benchmarks e Avaliacao](#-benchmarks-e-avaliacao)
 - [Tendencias Emergentes](#-tendencias-emergentes)
+- [Papers Fundadores e Metodologicos](#-papers-fundadores-e-metodologicos)
 - [Documentacao Adicional](#-documentacao-adicional)
 - [Referencias](#-referencias)
 
@@ -57,18 +58,26 @@ Em 7 anos, o campo passou de modelos supervisionados para tarefas especificas a 
 
 | Data | Modelo | Instituicao | Destaque |
 | :--- | :--- | :--- | :--- |
+| **2018** | EchoView Classification | UC Berkeley / UCSF | npj Digital Medicine, primeira classificacao automatica de janelas em eco |
+| **2018** | Retinal-CV Risk | Google / Verily / Stanford | Nature Biomed Eng, risco CV por fundo de olho (precursor do RETFound) |
+| **2019** | Hannun et al. (Stanford/iRhythm) | Stanford ML / iRhythm | Nature Medicine, 12 arritmias por ECG ambulatorial em nivel de cardiologista |
 | **2019** | AI-ECG LVSD | Mayo Clinic | NEJM, FEVE < 35% por ECG (AUC 0.93) |
 | **2019** | AI-ECG FA | Mayo Clinic | Nature Medicine, FA por ritmo sinusal (AUC 0.87) |
 | **2019** | Apple Heart Study | Stanford / Apple | NEJM, FA por PPG em 419k usuarios |
 | **2020** | EchoNet-Dynamic | Stanford AIMI | Nature, FEVE por video de eco (AUC 0.97) |
+| **2020** | CODE / Ribeiro et al. | UFMG / Telessaude MG | Nature Comms, 2M ECGs brasileiros, supera residentes |
+| **2020** | PTB-XL | PTB / Fraunhofer HHI | Scientific Data, 21.837 ECGs anotados (benchmark publico) |
 | **2021** | EchoNet-Pediatric | Stanford AIMI | Nature Biomed Eng, eco pediatrico |
 | **2022** | EchoNet-LVH | Stanford AIMI | Nature Comms, HVE por eco |
 | **2022** | HeartFlow FFRCT | HeartFlow | FDA clearance, FFR por CCTA |
+| **2022** | Ultromics EchoGo Heart Failure | Ultromics / Mayo Clinic | FDA breakthrough, deteccao de HFpEF por eco |
 | **2023** | RETFound | UCL / Moorfields | Nature, modelo fundacional retinal + risco CV |
 | **2023** | Med-PaLM 2 | Google DeepMind | NEJM AI, nivel especialista em QA medico |
 | **2023** | MERL | Microsoft | ECG multimodal representation learning |
+| **2023** | **HeartBEiT** | Mount Sinai | npj Digital Medicine, primeiro vision transformer fundacional para ECG |
 | **2024** | EchoCLIP | Univ. Toronto / UCSF | Echo foundation model contrastivo |
 | **2024** | ECG-LLM / ECG-Chat | Multi-institucional | LLMs conectados a sinais de ECG |
+| **2024** | Cleerly AI-QCT (CONFIRM2) | Cleerly | TCT 2024, predicao de MACE por CCTA quantitativa |
 | **2025** | **ECGFounder** | Multi-institucional | **SOTA ECG, 10M registros, zero-shot** |
 | **2025** | MedGemma | Google DeepMind | VLM multimodal para medicina, incl. cardiologia |
 | **2026** | CardioFoundation | Em emergencia | Modelos integrados ECG + eco + CMR + texto |
@@ -92,6 +101,61 @@ O **portfolio AI-ECG da Mayo Clinic** representa a serie mais validada clinicame
 | **AI-ECG IC** | Eur Heart J 2021 | Insuficiencia cardiaca | 0.88 | 500k+ ECGs |
 
 **Inovacoes Clinicas**: Esses modelos demonstram que padres eletrocardiograficos sublimiares, invisíveis ao olho humano, codificam informacao estrutural e funcional miocardica. O AI-ECG LVSD foi validado prospectivamente em um ensaio clinico (JACC 2021) e integrado ao fluxo de trabalho de triagem da Mayo Clinic, detectando FEVE baixa em pacientes assintomaticos antes da ecocardiografia de rotina [1].
+
+---
+
+#### Hannun et al. -- Stanford / iRhythm (2019)
+
+O paper de **Hannun et al. (Nature Medicine 2019)** estabeleceu o marco fundador do deep learning end-to-end aplicado a ECG ambulatorial, sendo provavelmente o paper mais citado do campo de ECG-AI [N1].
+
+| Atributo | Detalhe |
+| :--- | :--- |
+| **Publicacao** | Nature Medicine 2019 |
+| **Tarefa** | Classificacao de 12 classes de ritmo (10 arritmias + sinusal + ruido) |
+| **Dados de Treino** | 91.232 ECGs de derivacao unica de 53.549 pacientes (iRhythm Zio patch) |
+| **Arquitetura** | CNN residual de 34 camadas (ResNet-style) |
+| **AUC medio** | 0.97 (vs comite de cardiologistas certificados) |
+| **F1 score** | DNN supera media dos cardiologistas em 11 de 12 classes |
+| **Codigo** | [GitHub](https://github.com/awni/ecg) |
+
+**Importancia historica**: Foi o primeiro estudo a demonstrar que deep learning end-to-end em ECG de derivacao unica atinge nivel cardiologista em uma ampla gama de arritmias, abrindo caminho para o portfolio Mayo, ECGFounder e dispositivos como KardiaMobile e Apple Watch.
+
+---
+
+#### CODE Study / Ribeiro et al. -- UFMG / Telessaude MG (2020)
+
+O **estudo CODE (Clinical Outcomes in Digital Electrocardiology)** representa o maior dataset de ECGs da America Latina e o paper mais relevante do Brasil em IA cardiologica [N2].
+
+| Atributo | Detalhe |
+| :--- | :--- |
+| **Publicacao** | Nature Communications 2020 |
+| **Dados de Treino** | 2.228.236 ECGs de 1.506.112 pacientes (Telessaude MG, 2010-2017) |
+| **Origem** | 811 dos 853 municipios de Minas Gerais |
+| **Arquitetura** | DNN convolucional residual |
+| **Tarefa** | Classificacao de 6 anormalidades (BAV 1, BRDIE, BRDE, FA, ESV, taquicardia sinusal) |
+| **F1 Score** | > 80% em todas as classes, especificidade > 99% |
+| **Validacao** | Supera medicos residentes do 4 ano de cardiologia |
+| **Codigo** | [GitHub](https://github.com/antonior92/automatic-ecg-diagnosis) |
+
+**Por que importa para o Brasil**: O CODE provou que e possivel treinar modelos de classe mundial em dados brasileiros de telemedicina, e segue como referencia obrigatoria em qualquer trabalho de ECG-AI conduzido no pais. O grupo de Belo Horizonte continua publicando follow-ups de alto impacto (predicao de mortalidade, idade biologica, FA).
+
+---
+
+#### HeartBEiT -- Mount Sinai (2023)
+
+O **HeartBEiT** foi o primeiro foundation model vision-based para ECG, baseado em masked image modeling (BEiT-style), antecipando em 2 anos o ECGFounder [N3].
+
+| Atributo | Detalhe |
+| :--- | :--- |
+| **Publicacao** | npj Digital Medicine 2023 |
+| **Pre-treinamento** | 8.5M ECGs de 2.1M pacientes (Mount Sinai, 4 decadas, 4 hospitais) |
+| **Arquitetura** | Vision Transformer + Masked Image Modeling, ECG tratado como imagem 2D |
+| **Tokenizacao** | DALL-E como tokenizer; ECG como sequencia de "palavras" visuais |
+| **Tarefas avaliadas** | LVEF < 40%, cardiomiopatia hipertrofica, STEMI |
+| **Validacao externa** | PTB-XL e hospital independente |
+| **Vantagem chave** | Performance superior em baixo regime de dados vs CNN; explicabilidade via atencao |
+
+**Inovacao conceitual**: HeartBEiT trata o ECG como imagem 2D e aplica masked image modeling, demonstrando que arquiteturas BEiT/MAE generalizam para sinal biomedico. Sua vantagem em poucos exemplos rotulados o torna especialmente util para condicoes raras (HCM, miocardite, doenca de Chagas, displasia arritmogenica).
 
 ---
 
@@ -200,6 +264,33 @@ O **HeartFlow FFRCT** e o sistema de IA para cardiologia mais amplamente validad
 | **Uso Clinico** | 80+ paises, >500.000 analises realizadas |
 
 **Impacto Clinico**: O PLATFORM Trial (NEJM 2019) demonstrou que a estrategia guiada por FFR-CT reduziu em 73% as cinecoronariografias sem lesoes obstrutivas, reduzindo exposicao desnecessaria a contraste e radiacao. O ADVANCE Registry (JACC 2019, 4.730 pacientes) confirmou seguranca em pratica clinica real [7].
+
+---
+
+#### Cleerly AI-QCT -- Registro CONFIRM2 (2024-2025)
+
+A **Cleerly** e a principal concorrente da HeartFlow em CCTA com IA, com abordagem distinta: ao inves de calcular FFR derivado, faz **quantificacao de placa** (volume, composicao, morfologia) [N4].
+
+| Atributo | Detalhe |
+| :--- | :--- |
+| **Aprovacao Regulatoria** | FDA clearance (multiplos dispositivos) |
+| **Tecnica** | AI-QCT: quantificacao automatica de placa calcificada e nao calcificada |
+| **Estudo Validador** | CONFIRM2 (multicentrico, 18 sites em 13 paises) |
+| **Coorte** | 6.550 pacientes sintomaticos, follow-up 4.4 anos |
+| **Achado principal** | Volume de placa nao calcificada e estenose de diametro sao os preditores mais fortes de MACE |
+| **Discriminacao** | AI-QCT melhora AUC de 0.62 para 0.75 vs CAD-RADS 2.0 + CAC + DUKE CAD |
+| **Achado contra-intuitivo** | Placa calcificada nao foi preditor independente de eventos |
+
+**Comparacao HeartFlow vs Cleerly**:
+
+| Dimensao | HeartFlow FFRCT | Cleerly AI-QCT |
+| :--- | :--- | :--- |
+| Foco | Funcional (FFR derivado) | Anatomico (volume/composicao de placa) |
+| Substituto invasivo | FFR de cateter | Sem equivalente invasivo direto |
+| Endpoint validado | Reducao de cinecoronariografia | Predicao de MACE |
+| Volume de literatura | Mais extenso (10+ anos) | Em rapida expansao (2024+) |
+
+**Implicacao clinica**: As duas tecnologias sao complementares, nao concorrentes. HeartFlow responde "essa estenose limita fluxo?"; Cleerly responde "qual o risco prospectivo de eventos baseado na carga total de placa?".
 
 ---
 
@@ -416,6 +507,49 @@ O **HeartFlow FFRCT** permanece o modelo mais extensamente validado e comercialm
 
 ---
 
+## Papers Fundadores e Metodologicos
+
+Esta secao reune (a) papers historicos sem os quais o campo nao existiria na forma atual, e (b) papers metodologicos sobre como reportar, avaliar e criticar modelos de IA em cardiologia. A inclusao explicita de literatura critica reflete a maturidade necessaria para evitar hype e armadilhas de reproducibilidade no campo.
+
+### Marcos Historicos
+
+| Paper | Ano | Por que importa |
+| :--- | :---: | :--- |
+| Hannun et al., Nature Medicine [N1] | 2019 | Primeiro deep learning end-to-end em ECG ambulatorial em nivel cardiologista |
+| Ribeiro et al., Nature Comms [N2] | 2020 | Maior dataset de ECG da America Latina, paper-ancora do Brasil no campo |
+| Madani et al., npj Digital Medicine [N5] | 2018 | Primeira classificacao automatizada de 15 janelas de eco |
+| Poplin et al., Nature Biomed Eng [N6] | 2018 | Provou que retina prediz risco CV (precursor cientifico do RETFound) |
+
+### Datasets de Referencia
+
+| Dataset | Paper | Tamanho | Uso principal |
+| :--- | :--- | :---: | :--- |
+| PTB-XL [N7] | Wagner et al., Sci Data 2020 | 21.837 ECGs | Benchmark academico |
+| MIMIC-IV-ECG | Gow et al., PhysioNet 2023 | 800k+ ECGs | ECG + contexto clinico |
+| EchoNet-Dynamic | Ouyang et al., Nature 2020 | 10.030 videos | Eco + FEVE |
+| CODE | Ribeiro et al., Nature Comms 2020 | 2.2M ECGs | ECG brasileiro |
+
+### Reporting Standards e Critica Metodologica
+
+A reproducibility crisis em ML medico tem sido bem documentada, com revisoes sistematicas mostrando que a maioria dos modelos publicados sofre de label leakage, dataset shift nao reportado, ausencia de validacao externa, ou vieses de selecao [N8] [N9]. Para qualquer trabalho serio em IA cardiologica, recomenda-se aderir a:
+
+| Guia | Foco | Onde aplicar |
+| :--- | :--- | :--- |
+| **TRIPOD+AI** [N8] | Reporting de modelos preditivos com ML | Todo paper de modelo preditivo |
+| **CONSORT-AI** | Trials clinicos com IA | Estudos prospectivos |
+| **MI-CLAIM** | Reporting minimo em IA clinica | Implementacao hospitalar |
+| **DECIDE-AI** | Avaliacao de IA em estagio precoce | Estudos de validacao inicial |
+
+**Leitura critica obrigatoria**:
+
+- **Roberts et al., Nature Machine Intelligence (2021) [N9]**: Revisao sistematica de 2.212 estudos de ML para COVID-19 em imagem; concluiu que nenhum dos 62 modelos avaliados em qualidade era de utilidade clinica devido a falhas metodologicas. Embora focado em COVID, os pitfalls (data leakage, vies de selecao, ausencia de validacao externa) se aplicam diretamente a cardiologia.
+
+- **Kapoor & Narayanan, Patterns (2023)**: *Leakage and the reproducibility crisis in machine-learning-based science*. Catalogou padroes sistematicos de vazamento de dados em 17 campos cientificos, incluindo medicina. Leitura essencial para quem desenvolve ou avalia modelos cardiologicos.
+
+- **Wynants et al., BMJ (2020)**: Revisao viva de modelos preditivos para COVID-19; estabeleceu metodologia para auditoria sistematica de qualidade em modelos clinicos preditivos.
+
+---
+
 ## Documentacao Adicional
 
 Este repositorio contem os seguintes documentos:
@@ -466,6 +600,24 @@ Este repositorio contem os seguintes documentos:
 [17] American Heart Association. (2024). *Artificial Intelligence in Cardiovascular Medicine: Equity and Fairness Considerations*. Circulation 149(12). https://doi.org/10.1161/CIRCULATIONAHA.123.065003
 
 [18] FDA. (2025). *Artificial Intelligence and Machine Learning (AI/ML)-Enabled Medical Devices in Cardiology*. https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-and-machine-learning-aiml-enabled-medical-devices
+
+[N1] Hannun, A. Y., Rajpurkar, P., Haghpanahi, M., Tison, G. H., Bourn, C., Turakhia, M. P., & Ng, A. Y. (2019). *Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using a deep neural network*. Nature Medicine 25(1), 65-69. https://doi.org/10.1038/s41591-018-0268-3
+
+[N2] Ribeiro, A. H., Ribeiro, M. H., Paixao, G. M. M., Oliveira, D. M., Gomes, P. R., Canazart, J. A., Ferreira, M. P. S., Andersson, C. R., Macfarlane, P. W., Meira Jr, W., Schon, T. B., & Ribeiro, A. L. P. (2020). *Automatic diagnosis of the 12-lead ECG using a deep neural network*. Nature Communications 11, 1760. https://doi.org/10.1038/s41467-020-15432-4
+
+[N3] Vaid, A., Jiang, J., Sawant, A., Lerakis, S., Argulian, E., Ahuja, Y., Lampert, J., Charney, A., Greenspan, H., Narula, J., Glicksberg, B., & Nadkarni, G. N. (2023). *A foundational vision transformer improves diagnostic performance for electrocardiograms*. npj Digital Medicine 6, 108. https://doi.org/10.1038/s41746-023-00840-9
+
+[N4] Van Rosendael, A. R., Crabtree, T., Bax, J. J., et al.; CONFIRM 2 investigators. (2024). *Rationale and design of the CONFIRM2 study*. Journal of Cardiovascular Computed Tomography 18(1), 11-17. https://doi.org/10.1016/j.jcct.2023.10.005
+
+[N5] Madani, A., Arnaout, R., Mofrad, M., & Arnaout, R. (2018). *Fast and accurate view classification of echocardiograms using deep learning*. npj Digital Medicine 1, 6. https://doi.org/10.1038/s41746-017-0013-1
+
+[N6] Poplin, R., Varadarajan, A. V., Blumer, K., Liu, Y., McConnell, M. V., Corrado, G. S., Peng, L., & Webster, D. R. (2018). *Prediction of cardiovascular risk factors from retinal fundus photographs via deep learning*. Nature Biomedical Engineering 2, 158-164. https://doi.org/10.1038/s41551-018-0195-0
+
+[N7] Wagner, P., Strodthoff, N., Bousseljot, R.-D., Kreiseler, D., Lunze, F. I., Samek, W., & Schaeffter, T. (2020). *PTB-XL, a large publicly available electrocardiography dataset*. Scientific Data 7, 154. https://doi.org/10.1038/s41597-020-0495-6
+
+[N8] Collins, G. S., Moons, K. G. M., Dhiman, P., Riley, R. D., Beam, A. L., Van Calster, B., Ghassemi, M., Liu, X., Reitsma, J. B., van Smeden, M., et al. (2024). *TRIPOD+AI statement: Updated guidance for reporting clinical prediction models that use regression or machine learning methods*. BMJ 385, e078378. https://doi.org/10.1136/bmj-2023-078378
+
+[N9] Roberts, M., Driggs, D., Thorpe, M., Gilbey, J., Yeung, M., Ursprung, S., Aviles-Rivero, A. I., Etmann, C., McCague, C., Beer, L., et al. (2021). *Common pitfalls and recommendations for using machine learning to detect and prognosticate for COVID-19 using chest radiographs and CT scans*. Nature Machine Intelligence 3, 199-217. https://doi.org/10.1038/s42256-021-00307-0
 
 ---
 
