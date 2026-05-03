@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Dados e modelos (nao commitar dados sensiveis ou pesos grandes)
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.npy
+*.npz
+data/
+datasets/
+weights/
+checkpoints/
+
+# Imagens medicas (DICOM, NIfTI)
+*.dcm
+*.nii
+*.nii.gz
+*.mha
+*.mhd
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+runs/
+wandb/
+mlruns/
